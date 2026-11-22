@@ -7,6 +7,9 @@ layout: default
     {%- if page.subtitle %}
     <p class="fs-5 mb-0 text-secondary">{{ page.subtitle }}</p>
     {%- endif %}
+    {%- if page.last_modified_at and page.sitemap != false %}
+    <p class="mt-1 mb-0 small text-secondary">Last updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></p>
+    {%- endif %}
 </div>
 
 {{ content }}
