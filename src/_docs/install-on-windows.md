@@ -76,3 +76,5 @@ The `/S` and `/NoDesktopShortcut` switches _are_ case-sensitive.
 
 After installation, review the [preference options]({% link _docs/preferences.md %}) or skip
 to [general usage]({% link _docs/general-usage.md %}).
+To run BleachBit from Command Prompt, see the
+[Windows command line quick start]({% link _docs/command-line-interface.md %}#windows).

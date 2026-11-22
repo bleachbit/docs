@@ -8,12 +8,44 @@ date: 2015-09-25 23:27:26
 order: 7
 ---
 
-Most anything you can do with the graphical user interface, you can do with BleachBit's command line interface which serves two needs:
+Use BleachBit's command line interface to preview and run cleaners on Windows
+or Linux, including from a terminal without a graphical desktop.
 
-- Automating cleaning in scripts, batch files, and scheduled tasks
-- Running BleachBit headless in terminal-only connections.
+To automate cleaning, see [cron on Linux](#cron-example-linux) or
+[Windows Task Scheduler](#windows-task-scheduler).
 
-This page includes some examples.
+## Quick start
+
+First list the cleaners available on your system, then preview a cleanup.
+The examples preview clearing the Firefox cache without deleting anything.
+
+### Windows
+
+Use `bleachbit_console.exe` to see the output in Command Prompt. These examples
+use the default path for an all-users installation on 64-bit Windows. If you
+installed BleachBit elsewhere or use the portable version, substitute the
+full path to your copy.
+
+```bat
+"C:\Program Files (x86)\BleachBit\bleachbit_console.exe" --list-cleaners
+"C:\Program Files (x86)\BleachBit\bleachbit_console.exe" --preview firefox.cache
+```
+
+For the remaining examples, use the full path to `bleachbit_console.exe`
+wherever a command starts with `bleachbit`.
+
+### Linux
+
+In a terminal, run:
+
+```sh
+bleachbit --list-cleaners
+bleachbit --preview firefox.cache
+```
+
+Without arguments, `bleachbit` opens the graphical interface if a display is
+available. Clipboard cleaning requires an X session, which is generally not
+available over SSH or in cron.
 
 ## Video
 
@@ -27,43 +59,27 @@ This video introduces the command line interface for Windows.
   </div>
 </div>
 
-## Windows
-
-In Windows, use the executable `bleachbit_console.exe` to show the console output. The directory isn't added automatically to the path, so you use the full path `C:\Program Files (x86)\BleachBit\bleachbit_console.exe`. Where acceptable, it is best to substitute the environment variable `%ProgramFiles(x86)%` for `C:\Program Files (x86)\`.
-
-## Linux
-
-Running `bleachbit` (which is in the path) with arguments runs BleachBit in command line mode. Without arguments, BleachBit runs in graphical mode. The clipboard can only be cleaned under an X session (which is generally not available over SSH or in cron).
-
 ## Listing options
 
-To see a list of cleaners and their options, run:
-
-```sh
-bleachbit --list-cleaners
-```
-
-Aliases are `-l` and `--list`.
+`--list-cleaners` (short form `-l`) lists the available options in
+`cleaner.option` format, such as `firefox.cache`.
 
 ## Preview
 
-To preview deleting Firefox cache, run:
-
-```sh
-bleachbit --preview firefox.cache
-```
-
-An alias is `--p`.
+`--preview` (short form `-p`) shows what BleachBit would delete or change
+without running the cleanup.
 
 ## Deleting files
 
-When you are ready to delete files and make other permanent changes, replace `--preview` with `--clean`. To delete Firefox cache, for example, run:
+After reviewing the preview, replace `--preview` with `--clean` (short form
+`-c`) to make the changes. To clear the Firefox cache, run:
 
 ```sh
-bleachbit --clean firefox.vacuum
+bleachbit --clean firefox.cache
 ```
 
-An alias is `--c`.
+To compact Firefox databases without clearing the cache, use `firefox.vacuum`
+instead. The scheduling examples use this option.
 
 ## Including multiple cleaners and options
 
@@ -138,7 +154,7 @@ Notes:
 To overwrite the contents of files, so they cannot be undeleted later, add `--overwrite`:
 
 ```sh
-bleachbit --overwrite --clean firefox.vacuum
+bleachbit --overwrite --clean firefox.cache
 ```
 
 Without `--overwrite`, BleachBit checks the configuration set in the graphical user interface.
@@ -189,18 +205,24 @@ and add this line:
 
 ## Windows Task Scheduler
 
-To vacuum Firefox each night at 03:00:
+To vacuum Firefox each night at 03:00 on Windows 10 or 11, create a task that
+runs in preview mode first:
 
-1. Open the Control Panel.
-2. Open Scheduled Tasks.
-3. Click **Add Scheduled Task**.
-4. Click **Next**.
-5. Click **Browse**.
-6. Choose `C:\Program Files (x86)\BleachBit\bleachbit_console.exe`.
-7. Choose **Daily**.
-8. Set the start time.
-9. Click **Next**.
-10. Click **Next**.
-11. Check **Advanced Properties**.
-12. At the end of **Run**, add `--clean firefox.vacuum`.
-13. Click **OK**.
+1. Open **Task Scheduler** from the Start menu.
+2. Click **Create Basic Task**, name the task, and click **Next**.
+3. Select **Daily**, click **Next**, set the start time to `03:00`, and click
+   **Next** again.
+4. Select **Start a program** and click **Next**.
+5. Next to **Program/script**, click **Browse** and select your copy of
+   `bleachbit_console.exe`.
+6. In **Add arguments (optional)**, type `--preview firefox.vacuum`, then click
+   **Next** and **Finish**.
+7. In **Task Scheduler Library**, select the task and click **Run**. After it
+   finishes, check **Last Run Result**. To see what BleachBit would change,
+   run the same preview command in Command Prompt.
+8. When ready to enable cleaning, open the task's properties. On the
+   **Actions** tab, edit the action and change the arguments to
+   `--clean firefox.vacuum`.
+
+If you use `--preset`, run the task under the same Windows account that saved
+the cleaner selections in BleachBit.

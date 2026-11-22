@@ -70,6 +70,13 @@ On Linux systems, use these steps to show verbose logging information:
 
 The log will appear in your home directory.
 
+## Try a command line preview
+
+If the problem occurs during a cleanup, try to reproduce it without deleting
+files by following the
+[command line quick start]({% link _docs/command-line-interface.md %}#quick-start).
+Replace `firefox.cache` with the cleaner option you want to check.
+
 ## Where to get help
 
 See [BleachBit support](https://www.bleachbit.org/help) to get help.

@@ -227,3 +227,8 @@ Alternatively, install using the command line like this.
 ```sh
 sudo dnf install bleachbit-5.0.2-1.1.fc43.noarch.rpm
 ```
+
+## After installation
+
+To list cleaners and preview a cleanup from a terminal, see the
+[Linux command line quick start]({% link _docs/command-line-interface.md %}#linux).
