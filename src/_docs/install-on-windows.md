@@ -8,7 +8,7 @@ date: 2015-09-30 20:37:24
 order: 1
 ---
 
-To install BleachBit, first [download BleachBit 5 for Windows](https://www.bleachbit.org/download). BleachBit 5 requires Windows 10 or 11 (32-bit or 64-bit).
+To install BleachBit, first [download BleachBit 6 for Windows](https://www.bleachbit.org/download). BleachBit 6 requires Windows 10 or 11 (32-bit or 64-bit).
 
 Using Windows 7? [Download BleachBit 4.6.2 for Windows 7](https://www.bleachbit.org/bleachbit-windows-7).
 
@@ -23,7 +23,7 @@ Using Windows 7? [Download BleachBit 4.6.2 for Windows 7](https://www.bleachbit.
 
 Most Windows users want the standard installation.
 
-First, run the installer, which has a name like `BleachBit-5.0.2-setup.exe`. Then, follow the prompts.
+First, run the installer, which has a name like `BleachBit-6.0.6-setup.exe`. Then, follow the prompts.
 
 Verify the installer comes from the verified publisher shown in the screenshot.
 
@@ -35,7 +35,7 @@ While installation is the typical way of using BleachBit, some users prefer an a
 want to put the application on a removable drive or use it on a system without system permission to
 run installers. A downside is that the context menu integration is not supported.
 
-To run in portable mode, download the package, which has a name like `BleachBit-5.0.2-portable.zip`.
+To run in portable mode, download the package, which has a name like `BleachBit-6.0.6-portable.zip`.
 Then use a standard unzip utility to unpack the file. Such a utility is included with Windows: just
 right-click on the `.zip` file and choose **Extract all files** which creates a new folder.
 
@@ -47,23 +47,23 @@ Silent installation is for advanced users or system administrators. This feature
 application without any prompts from the user, and system administrators use it to automate the
 process of installing an application across many systems.
 
-Using BleachBit 5.0.2 as an example, run the following command to install the application for all
+Using BleachBit 6.0.6 as an example, run the following command to install the application for all
 users. It requires the calling process to have administrator privileges:
 
 ```bat
-BleachBit-5.0.2-setup.exe /S /allusers
+BleachBit-6.0.6-setup.exe /S /allusers
 ```
 
 To install for only the current user, run this command:
 
 ```bat
-BleachBit-5.0.2-setup.exe /S /currentuser
+BleachBit-6.0.6-setup.exe /S /currentuser
 ```
 
 To omit the desktop shortcut, add `/NoDesktopShortcut` directly after `/S`:
 
 ```bat
-BleachBit-5.0.2-setup.exe /S /NoDesktopShortcut /currentuser
+BleachBit-6.0.6-setup.exe /S /NoDesktopShortcut /currentuser
 ```
 
 Because the installer is silent, it will not throw an error such as if you forget

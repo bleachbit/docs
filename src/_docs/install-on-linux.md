@@ -112,13 +112,13 @@ This makes it easier to verify the signatures.
 To verify a .deb file.
 
 ```sh
-debsigs --verify bleachbit_5.0.2-0_all_ubuntu2504.deb
+debsigs --verify bleachbit_6.0.6-0_all_ubuntu2610.deb
 ```
 
 To verify a .rpm file.
 
 ```sh
-rpm --checksig bleachbit-5.0.2-1.1.fc42.noarch.rpm
+rpm --checksig bleachbit-6.0.6-1.1.fc44.noarch.rpm
 ```
 
 ### Detached signatures
@@ -127,11 +127,11 @@ Detached signatures are separate files containing only the
 cryptographic signature. They verify a download's authenticity
 without modifying the original file.
 
-There is one detached signature per download. Look in the [SourceForge release directory](https://sourceforge.net/projects/bleachbit/files/bleachbit/) for a folder called `detached_signatures`, and in the folder will be a file with the same name as the download plus the `.sig` extension. For example, the detached signature for `bleachbit_5.0.2-0_all_ubuntu2504.deb` is named `bleachbit_5.0.2-0_all_ubuntu2504.deb.sig`. Here is an example of how to verify it.
+There is one detached signature per download. Look in the [SourceForge release directory](https://sourceforge.net/projects/bleachbit/files/bleachbit/) for a folder called `detached_signatures`, and in the folder will be a file with the same name as the download plus the `.sig` extension. For example, the detached signature for `bleachbit_6.0.6-0_all_ubuntu2610.deb` is named `bleachbit_6.0.6-0_all_ubuntu2610.deb.sig`. Here is an example of how to verify it.
 
 ```console?prompt=$
-$ gpg --verify bleachbit_5.0.2-0_all_ubuntu2504.deb.sig bleachbit_5.0.2-0_all_ubuntu2504.deb
-gpg: Signature made Sat 26 Oct 2019 08:04:00 AM MDT
+$ gpg --verify bleachbit_6.0.6-0_all_ubuntu2610.deb.sig bleachbit_6.0.6-0_all_ubuntu2610.deb
+gpg: Signature made Sat 17 Oct 2026 09:14:28 PM MDT
 gpg:                using RSA key A9E582E4054A159315EDC943D6D447B02B4D4C9D
 gpg: Good signature from "Andrew Ziem <ahz001@gmail.com>" [ultimate]
 ```
@@ -141,10 +141,10 @@ gpg: Good signature from "Andrew Ziem <ahz001@gmail.com>" [ultimate]
 Each BleachBit release comes with two files that work together
 to help you verify your download is authentic and unmodified:
 
-The checksum file (bleachbit-5.0.2-sha256sum.txt) contains a SHA256
+The checksum file (bleachbit-6.0.6-sha256sum.txt) contains a SHA256
 fingerprint for every file in the release. If even one byte of a
 download is corrupted or tampered with, its fingerprint will not match.
-The signed checksum file (bleachbit-5.0.2-sha256sum.txt.asc) is the
+The signed checksum file (bleachbit-6.0.6-sha256sum.txt.asc) is the
 same checksum file, but wrapped in a PGP cryptographic signature from
 the BleachBit developer. This lets you confirm the checksums themselves
 came from a trusted source and were not swapped out by an attacker.
@@ -154,11 +154,11 @@ a valid signature, then use the checksums inside it to validate your
 downloaded file.
 
 ```console?prompt=$
-$ gpg --verify bleachbit-5.0.2-sha256sum.txt.asc
-gpg: Signature made Fri 07 Nov 2025 08:51:03 PM MST
+$ gpg --verify bleachbit-6.0.6-sha256sum.txt.asc
+gpg: Signature made Sat 17 Oct 2026 09:14:26 PM MDT
 gpg:                using RSA key A9E582E4054A159315EDC943D6D447B02B4D4C9D
 gpg: Good signature from "Andrew Ziem <ahz001@gmail.com>" [ultimate]
-gpg: WARNING: not a detached signature; file 'bleachbit-5.0.2-sha256sum.txt' was NOT verified!
+gpg: WARNING: not a detached signature; file 'bleachbit-6.0.6-sha256sum.txt' was NOT verified!
 ```
 
 Watch for the "Good signature," and ignore the warning.
@@ -166,29 +166,29 @@ Watch for the "Good signature," and ignore the warning.
 Second, verify the checksums like this:
 
 ```console
-$ sha256sum -c bleachbit-5.0.2-sha256sum.txt.asc
-bleachbit_5.0.2-0_all_debian11.deb: OK
-bleachbit_5.0.2-0_all_debian12.deb: OK
-bleachbit_5.0.2-0_all_debian13.deb: OK
-bleachbit_5.0.2-0_all_ubuntu2004.deb: OK
-bleachbit_5.0.2-0_all_ubuntu2204.deb: OK
-bleachbit_5.0.2-0_all_ubuntu2404.deb: OK
-bleachbit_5.0.2-0_all_ubuntu2504.deb: OK
-BleachBit-5.0.2-portable.zip: OK
-BleachBit-5.0.2-setup.zip: OK
-bleachbit-5.0.2-1.1.alma9.noarch.rpm: OK
-bleachbit-5.0.2-1.1.fc41.noarch.rpm: OK
-bleachbit-5.0.2-1.1.fc42.noarch.rpm: OK
-bleachbit-5.0.2-1.1.fc43.noarch.rpm: OK
-bleachbit-5.0.2-1.1.opensuseSlowroll.noarch.rpm: OK
-bleachbit-5.0.2-1.1.opensuseTumbleweed.noarch.rpm: OK
-bleachbit-5.0.2-lp156.1.1.opensuse156.noarch.rpm: OK
-bleachbit-5.0.2-lp160.1.1.opensuse160.noarch.rpm: OK
-BleachBit-5.0.2-setup-English.exe: OK
-BleachBit-5.0.2-setup.exe: OK
-bleachbit-5.0.2.tar.gz: OK
-bleachbit-5.0.2.tar.bz2: OK
-bleachbit-5.0.2.tar.lzma: OK
+$ sha256sum -c bleachbit-6.0.6-sha256sum.txt.asc
+bleachbit_6.0.6-0_all_debian12.deb: OK
+bleachbit_6.0.6-0_all_debian13.deb: OK
+bleachbit_6.0.6-0_all_ubuntu2204.deb: OK
+bleachbit_6.0.6-0_all_ubuntu2404.deb: OK
+bleachbit_6.0.6-0_all_ubuntu2604.deb: OK
+bleachbit_6.0.6-0_all_ubuntu2610.deb: OK
+BleachBit-6.0.6-portable.zip: OK
+BleachBit-6.0.6-setup.zip: OK
+bleachbit-6.0.6-1.1.alma10.noarch.rpm: OK
+bleachbit-6.0.6-1.1.alma9.noarch.rpm: OK
+bleachbit-6.0.6-1.1.fc43.noarch.rpm: OK
+bleachbit-6.0.6-1.1.fc44.noarch.rpm: OK
+bleachbit-6.0.6-1.1.opensuseSlowroll.noarch.rpm: OK
+bleachbit-6.0.6-1.1.opensuseTumbleweed.noarch.rpm: OK
+bleachbit-6.0.6-lp160.1.1.opensuse160.noarch.rpm: OK
+bleachbit-6.0.6-lp161.1.1.opensuse161.noarch.rpm: OK
+BleachBit-6.0.6-setup-English.exe: OK
+BleachBit-6.0.6-setup.exe: OK
+bleachbit-6.0.6.tar.gz: OK
+bleachbit-6.0.6.tar.bz2: OK
+bleachbit-6.0.6.tar.lzma: OK
+BleachBit-6.0.6-x86_64.AppImage: OK
 sha256sum: WARNING: 15 lines are improperly formatted
 ```
 
@@ -202,14 +202,14 @@ because `sha256sum` does not recognize the PGP signature lines in the file.
 
 ### Graphical package manager
 
-Double click on the downloaded installation package which has a name like `bleachbit_5.0.2-0_all_ubuntu2504.deb`. Then, follow the prompts. You may see a security warning about third-party packages, and you may need to enter your password to install BleachBit.
+Double click on the downloaded installation package which has a name like `bleachbit_6.0.6-0_all_ubuntu2610.deb`. Then, follow the prompts. You may see a security warning about third-party packages, and you may need to enter your password to install BleachBit.
 
 ### Command line
 
 Install using the command line like this:
 
 ```sh
-sudo apt install bleachbit_5.0.2-0_all_ubuntu2504.deb
+sudo apt install bleachbit_6.0.6-0_all_ubuntu2610.deb
 ```
 
 Using apt is recommended over dpkg because it will automatically install dependencies.
@@ -218,14 +218,14 @@ Using apt is recommended over dpkg because it will automatically install depende
 
 ### Graphical package manager
 
-To install BleachBit using the graphical package manager, double click on the downloaded installation package which has a name like `bleachbit-5.0.2-1.1.fc43.noarch.rpm`. Then, follow the prompts.
+To install BleachBit using the graphical package manager, double click on the downloaded installation package which has a name like `bleachbit-6.0.6-1.1.fc44.noarch.rpm`. Then, follow the prompts.
 
 ### Command line
 
 Alternatively, install using the command line like this.
 
 ```sh
-sudo dnf install bleachbit-5.0.2-1.1.fc43.noarch.rpm
+sudo dnf install bleachbit-6.0.6-1.1.fc44.noarch.rpm
 ```
 
 ## After installation

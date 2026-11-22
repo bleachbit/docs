@@ -62,8 +62,8 @@ To get the source code, either download the latest tarball (.tar.bz2) or checkou
 On Linux unpack a tarball run these commands:
 
 ```sh
-tar xvjf bleachbit-5.0.2.tar.bz2
-cd bleachbit-5.0.2
+tar xvjf bleachbit-6.0.6.tar.bz2
+cd bleachbit-6.0.6
 ```
 
 On Windows unpack the tarball with [7-Zip](https://www.7-zip.org/) or similar application.
@@ -130,7 +130,7 @@ git log --oneline --graph --decorate -n 20
 To switch to a tagged release, run:
 
 ```sh
-git checkout v5.0.2
+git checkout v6.0.6
 ```
 
 To switch back to the master branch, run:
