@@ -1,5 +1,6 @@
 ---
 layout: page
+ru_url: https://ru.bleachbit.org/dokumentatsiya/
 title: "BleachBit Documentation"
 subtitle: "Official user and developer guides"
 ---

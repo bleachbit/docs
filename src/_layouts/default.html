@@ -8,6 +8,11 @@
         <link rel="icon" href="{{ '/images/logo-square.svg' | relative_url }}" type="image/svg+xml">
 
         {% seo %}
+        {% if page.ru_url %}
+        <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+        <link rel="alternate" hreflang="ru" href="{{ page.ru_url }}">
+        <link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
+        {% endif %}
 
         <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script defer src="{{ '/js/main.js' | relative_url }}"></script>

@@ -1,4 +1,5 @@
 ---
+ru_url: https://ru.bleachbit.org/dokumentatsiya/stiranie-dannyh/
 title: "How to shred files and wipe disks"
 description: "Securely erase files and wipe empty disk space with BleachBit, with guidance on HDDs, SSDs, overwriting passes, and recovery limits."
 nav_title: "Shred Files"
