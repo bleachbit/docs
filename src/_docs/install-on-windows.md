@@ -8,9 +8,9 @@ date: 2015-09-30 20:37:24
 order: 1
 ---
 
-To install BleachBit, first [download BleachBit 6 for Windows](https://www.bleachbit.org/download). BleachBit 6 requires Windows 10 or 11 (32-bit or 64-bit).
+For Windows 10 or 11 (32-bit or 64-bit), [download BleachBit 6.0.6 for Windows](https://www.bleachbit.org/download/windows).
 
-Using Windows 7? [Download BleachBit 4.6.2 for Windows 7](https://www.bleachbit.org/bleachbit-windows-7).
+For Windows XP, Vista, 7, or 8, [download BleachBit 4.7.0](https://www.bleachbit.org/bleachbit-windows-7).
 
 ## Hardware requirements
 
@@ -27,7 +27,7 @@ First, run the installer, which has a name like `BleachBit-6.0.6-setup.exe`. The
 
 Verify the installer comes from the verified publisher shown in the screenshot.
 
-![BleachBit 4.6.2 Windows 10 User Access Control verified publisher](/images/windows-10-verified-publisher-certum.png)
+![Windows 10 User Account Control showing Open Source Developer, Andrew Ziem as the verified publisher of BleachBit Setup](/images/windows-10-verified-publisher-certum.png)
 
 ## Portable use
 

@@ -66,12 +66,11 @@ main:
     "Overwrite files to prevent recovery" was enabled, the file probably cannot be recovered.
     There is an exception if the file system is ext3 or ext4 in `data=journal` mode. The
     default file system on Ubuntu is ext4 with `data=ordered` mode, which makes recovery
-    unlikely. If the *wipe empty space* (formerly *wipe free space*) command was used on the
-    same file system, the file probably cannot be deleted regardless of the type of file
-    system. See also [Shred files and wipe disks](/doc/shred-files-and-wipe-disks/) for
+    unlikely. If you used **Wipe Empty Space** (formerly **Wipe Free Space**) on the
+    same file system, the file probably cannot be recovered. See also [Shred files and wipe disks](/doc/shred-files-and-wipe-disks/) for
     more information. The chances of recovery decline as data is written to the drive and as
-    time passes. Immediately the file is deleted in a normal way (in other words, if it is not
-    overwritten), the full contents still exist and full recovery is stil possible. To
+    time passes. If the file was deleted without being overwritten, you may still be
+    able to recover its full contents. To
     maximize the chance of recovery, avoid writing any data to the file system. This step is
     most important when there is little free space. Often the file system for which recovery
     is desired is also the primary file system, so the computer should be turned off and
@@ -81,10 +80,9 @@ main:
     recovery."
 - question: Why does BleachBit take a long time while filling up the hard drive?
   answer: |
-    Check under the System cleaner whether the option **Free disk space** (version 5.0.2 and
-    prior) or **Empty Space** (version 5.1.0 and later) is enabled. The purpose is not to
-    increase the amount of available space. Instead, its purpose is to make previously deleted
-    files unrecoverable.
+    Under **System**, check whether **Empty space** is enabled. This option was called
+    **Free disk space** in BleachBit 5.0.2 and earlier. It wipes empty space to make
+    previously deleted files harder to recover.
 
     This feature works by creating large, empty files (see [Shred files and wipe
     disks](/doc/shred-files-and-wipe-disks/) for more information). The duration to wipe
@@ -128,8 +126,7 @@ main:
     8. Run this command to clean the user's cache: `rm -rf ~/.cache/`.
     9. Reboot.
 
-    In the future, you may avoid this situation by disabling the BleachBit option **System -
-    Free Disk Space**. Otherwise, do not interrupt BleachBit while it is working.
+    To avoid this situation, clear the **Empty space** checkbox under **System**. Otherwise, do not interrupt BleachBit while it is working.
 - question: How many passes does BleachBit make for the overwrite file option (shredding file)?
   answer: See [Shred files and wipe disks](/doc/shred-files-and-wipe-disks/).
 - question: How do I see BleachBit in my own language on Windows?

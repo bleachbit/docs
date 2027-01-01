@@ -140,7 +140,7 @@ Always test Google Chrome because it is one of the most-used cleaners.
 Special cleaners perform operations more advanced than simply deleting files.
 These cleaners include:
 
-- Wipe free disk space
+- Wipe empty space
 - Wipe memory and swap (Linux)
 - Clear URL history in Firefox
 - Clear OpenOffice.org history
@@ -159,8 +159,8 @@ Internet Explorer.
 
 ## Abort
 
-During a long preview or a delete operation (such as localizations or free disk
-space), close the application window (the X in the corner). Then, verify the
+During a long preview or a delete operation (such as cleaning localizations or
+wiping empty space), close the application window (the X in the corner). Then, verify the
 BleachBit process closes quickly (maximum of 5 seconds) using a tool such as top
 or Windows Task Manager.
 

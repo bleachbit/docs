@@ -30,7 +30,7 @@ Overwriting files is significantly slower than deleting files normally. Overwrit
 
 Since BleachBit 2.0 when running with administrator privileges, wiping compressed files on NTFS is effective.
 
-To complement the limitations of overwriting individual files, use the **Free disk space** option under **System** to overwrite free disk space and hide previously deleted files.
+To make previously deleted files harder to recover, select **Empty space** under **System**.
 
 ## Exit after cleaning
 
@@ -64,7 +64,7 @@ In the custom tab, choose a file or folder to delete. It will be deleted only wh
 
 ## Drives
 
-Before using the **Free disk space** option under **System**, select a writable directory for each drive (also called logical partition or mount point). The unallocated disk space in the chosen drives will be wiped.
+Before using **Empty space** under **System**, select a writable directory on each drive or partition where you want to wipe empty space.
 
 When starting for the first time, BleachBit tries to guess the correct value. In Linux, a good setting is typically `/home/(username)` and `/tmp`, but only one should be used if both are on the same partition. In Windows, typically `C:\` is a good choice.
 

@@ -1,7 +1,7 @@
 ---
 ru_url: https://ru.bleachbit.org/dokumentatsiya/stiranie-dannyh/
 title: "How to shred files and wipe disks"
-description: "Securely erase files and wipe empty disk space with BleachBit, with guidance on HDDs, SSDs, overwriting passes, and recovery limits."
+description: "Securely erase files and wipe empty space with BleachBit, with guidance on HDDs, SSDs, overwriting passes, and recovery limits."
 nav_title: "Shred Files"
 category: doc
 date: 2015-09-25 23:33:58
@@ -52,7 +52,7 @@ BleachBit offers four secure wiping features:
    browser history)
 2. **Overwrite specific files** anywhere on your drive (for example, a
    confidential spreadsheet)
-3. **Wipe empty disk space**: overwrites areas where previously deleted
+3. **Wipe empty space**: overwrites areas where previously deleted
    files lived
 4. **Wipe RAM and swap**: removes passwords and web pages stored in
    memory *(Linux only)*
@@ -160,7 +160,7 @@ In non-ideal cases, the deleted data is scattered across unmarked disk
 space, which is difficult to recover partially and very likely
 impossible to recover fully.
 
-### When wiping empty disk space
+### When wiping empty space {#when-wiping-empty-disk-space}
 
 - It can be slow.
 - It won't touch **remapped bad sectors**: when a drive sector fails,
@@ -204,7 +204,7 @@ but also increases time, effort, or cost:
 
 1. **Shred the specific file**: fast and good for most cases on HDDs;
    minimal disruption but won't catch fragments elsewhere
-2. **Wipe empty disk space**: catches fragments from previously deleted
+2. **Wipe empty space**: catches fragments from previously deleted
    files; slower and limited effectiveness on SSDs
 3. **Wipe the entire drive** (for example, with ShredOS): removes everything,
    including the OS and swap files; requires reinstallation afterward
@@ -223,7 +223,7 @@ but also increases time, effort, or cost:
   clear remnants, it causes significant "write wear." Use it sparingly,
   or rely on TRIM and encryption instead.
 - **Use ShredOS before giving away a spinning hard drive**: deleting
-  files and wiping free space isn't enough. Swap files, hibernation
+  files and wiping empty space isn't enough. Swap files, hibernation
   files, and application registries may still hold sensitive data.
   For SSDs, use the manufacturer's secure erase tool instead.
 - **Generate decoy data with Chaff** to raise the cost of any
